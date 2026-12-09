@@ -24,13 +24,11 @@ jobs:
             fi
           fi
 
-      - name: Set up JDK 8 and 17
+      - name: Set up JDK 8
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: |
-            8
-            17
+          java-version: '8'
 
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
@@ -38,10 +36,10 @@ jobs:
           gradle-version: 8.5
 
       - name: Build with Gradle
-        run: gradle build --no-daemon -Dorg.gradle.java.home=$JAVA_HOME_8_X64
+        run: gradle build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Teamvisuals-jar
+          name: teamclient-jar
           path: build/libs/*.jar
